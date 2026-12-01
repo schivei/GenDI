@@ -40,21 +40,21 @@ dotnet run -c Release --project tests/GenDI.Benchmarks/GenDI.Benchmarks.csproj -
 ## Latest CI benchmark snapshot
 
 <!-- benchmark-ci:start -->
-_Updated by [CI run #257](https://github.com/schivei/GenDI/actions/runs/42141089697) on 2026-11-06 01:06 UTC_
+_Updated by [CI run #265](https://github.com/schivei/GenDI/actions/runs/46699313874) on 2026-12-01 17:10 UTC_
 
 | Method | Mean | Allocated |
 |---|---:|---:|
-| Manual registration (no GenDI) | 3.266 μs | 7.42 KB |
-| GenDI: constructor injection (generated) | 12.661 μs | 9.98 KB |
-| GenDI: property injection (generated) | 12.799 μs | 9.98 KB |
-| GenDI: with decorator, property injection (generated) | 19.073 μs | 14.26 KB |
-| Reflection registration (no GenDI, assembly scan) | 73.188 μs | 23.9 KB |
+| Manual registration (no GenDI) | 3.486 μs | 7.42 KB |
+| GenDI: constructor injection (generated) | 13.022 μs | 9.98 KB |
+| GenDI: property injection (generated) | 12.873 μs | 9.98 KB |
+| GenDI: with decorator, property injection (generated) | 21.589 μs | 14.26 KB |
+| Reflection registration (no GenDI, assembly scan) | 77.691 μs | 23.9 KB |
 
 ### CI analysis
 
-- GenDI constructor injection is **+287.7%** versus manual registration.
-- GenDI property injection is **+291.9%** versus manual registration.
-- Reflection scanning remains the outlier at **~22.4x slower** and **~3.2x higher allocation** than manual registration.
+- GenDI constructor injection is **+273.6%** versus manual registration.
+- GenDI property injection is **+269.3%** versus manual registration.
+- Reflection scanning remains the outlier at **~22.3x slower** and **~3.2x higher allocation** than manual registration.
 - Compatibility note: this benchmark compares manual and generated registrations against a reflection scanner baseline; as documented below, reflection scanning is not suitable for trimming/NativeAOT scenarios, while manual and GenDI-generated registrations remain the supported path.
 <!-- benchmark-ci:end -->
 
